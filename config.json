@@ -1,0 +1,8 @@
+{
+  "population":"https://www150.statcan.gc.ca/n1/tbl/csv/17100009-eng.zip",
+  "types":"https://www150.statcan.gc.ca/n1/tbl/csv/17100121-eng.zip",
+  "flows":"https://www150.statcan.gc.ca/n1/tbl/csv/17100040-eng.zip",
+  "plan":"https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels.html",
+  "shortcuts":["Canada","Alberta","Ontario","Nova Scotia","Quebec"],
+  "minimum_regions":14
+}

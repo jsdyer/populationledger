@@ -1,40 +1,93 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="clay">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <title>Compare population growth and non-permanent residents in Canada · CoolCode</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav><a href="#archive">Archive</a><a href="#notes">Sources</a></nav></header>
+<main id="main">
+<section class="hero">
+<div><p class="eyebrow">Canada &nbsp; / &nbsp; Quarterly estimates</p>
+<h1>{{TITLE}}</h1>
+<p class="intro">{{DESCRIPTION}}</p>
+{{COMMITMENTS}}
+</div>
+<svg viewBox="0 0 235 140" aria-hidden="true" fill="none">
+<rect width="235" height="140" rx="70" fill="#4e2e57"/>
+<circle cx="117" cy="47" r="22" fill="#ffba72"/><path d="M74 114A43 42 0 0 1 160 114" fill="#ffba72"/>
+<g stroke="#f9caec" stroke-width="2"><circle cx="54" cy="55" r="15"/><path d="M22 104A32 31 0 0 1 80 85"/><circle cx="180" cy="55" r="15"/><path d="M154 85A32 31 0 0 1 212 104"/></g></svg>
+</section>
+<p id="status" role="status">Opening population estimates…</p>
+<noscript>Enable JavaScript to compare dates or open the original tables below.</noscript>
+<div id="app" hidden>
+<div class="controls">
+<label>Province or territory<select id="subject"></select></label>
+<label>From<select id="start"></select></label>
+<label>To<select id="end"></select></label>
+<button id="annual">One year</button><button id="share">Copy link</button>
+</div>
+<div id="shortcuts" class="choices"></div>
+<section class="feature" id="reading" aria-live="polite">
+<div class="row"><h2 id="name"></h2><span id="span"></span></div>
+<div class="cards">
+<article><h3>Population</h3><div id="popDelta" class="delta"></div><p id="popCount"></p>
+<div id="popLine" class="plot"></div></article>
+<article><h3>Non-permanent residents</h3><div id="nprDelta" class="delta"></div><p id="nprCount"></p>
+<div id="nprLine" class="plot"></div></article>
+</div>
+<p id="story"></p><p id="chartHint"></p>
+</section>
+<p id="math" class="hint"></p>
+<details class="box"><summary>All quarterly estimates for this region</summary>
+<div class="wrap" tabindex="0" role="region" aria-label="Quarterly series">
+<table><thead><tr><th>Reference date</th><th>Population</th><th>Non-permanent residents</th><th>Share</th></tr></thead><tbody id="history"></tbody></table>
+</div></details>
+<section class="box">
+<div class="row"><h2>Across Canada</h2><label>Order by<select id="sort">
+<option value="change">Population growth rate</option><option value="share">Non-permanent share</option><option value="npr">Change in non-permanent residents</option><option value="name">Region name</option></select></label></div>
+<p id="rankscope" class="hint"></p>
+<div id="ranking"></div>
+</section>
+<section class="box">
+<h2>Who is counted?</h2><p class="hint" id="mixCaption"></p>
+<div class="wrap" tabindex="0" role="region" aria-label="Resident type breakdown">
+<table><thead id="typesHeader"></thead><tbody id="types"></tbody></table></div>
+<p class="hint">Statistics Canada includes family members and assigns each person to one group. Asylum claimants, protected persons and related groups include some people with permits. The permit breakdowns below each subtotal apply only to that group.</p>
+</section>
+<section class="box">
+<div class="row"><h2>International migration</h2><label>Quarter of activity<select id="flow"></select></label></div>
+<p id="flowScope" class="hint"></p>
+<div class="metrics" id="flows"></div>
+<p class="hint">The net change in non-permanent residents is inflows minus outflows. Someone who becomes a permanent resident can count as an outflow and an immigrant while staying in Canada. Births, deaths and moves between provinces are outside this table.</p>
+<div class="inline exports"><button class="primary" id="csv">Population CSV ↓</button><button id="flowCsv">Migration CSV ↓</button></div>
+<p class="hint">Downloads include all published dates for this region. Empty fields mean unavailable or outside a series’ coverage.</p>
+</section>
+<section class="box target">
+<h2 id="planTitle"></h2>
+<p class="hint">National calendar-year targets for arrivals and admissions. These are separate from the estimates of people living in Canada on a given day.</p>
+<div class="metrics" id="plan"></div>
+<a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/immigration-system/levels.html">IRCC immigration levels plan ↗</a>
+</section>
+</div>
+<section id="archive">
+<div class="row"><h2>Saved editions</h2><label>Collection time<select id="edition"></select></label>
+<div class="inline"><a id="raw">Edition JSON</a><a href="./data/status.json">Archive index</a></div></div>
+<p class="hint" id="revision"></p>
+<p class="hint">Last successful check <span id="checked"></span> UTC. Preliminary estimates can change. Choose an edition to see the numbers as published at that time.</p>
+</section>
+<section id="notes"><h2>Sources &amp; definitions</h2>
+<p>Statistics Canada reports <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710000901">quarterly population estimates</a> and <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710012101">non-permanent resident types</a> for January 1, April 1, July 1 and October 1. We use dates available in both tables. For the share, divide the non-permanent resident count by the total population on the same date.</p>
+<p>For <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710004001">international migration</a>, the reference month marks the beginning of a three-month period. Outflows can include people who changed immigration status. Estimates can be revised after each release.</p>
+<p>Selections stay in your browser. A copied link includes the region, dates, sort order and edition. Source links go to the original publishers. Statistics Canada data are adapted under its <a href="https://www.statcan.gc.ca/en/reference/licence">open licence</a>. IRCC data are subject to the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Neither agency endorses this analysis.</p>
+</section>
+<!-- common-use-links -->
+</main><footer><a href="https://coolcode.ca/census-lens/">Explore Census Lens</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
+</body></html>

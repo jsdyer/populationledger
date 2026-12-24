@@ -1,16 +1,28 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "populationledger",
+  "title": "Population Ledger",
+  "description": "See how Canada’s population and its non-permanent resident count changed together. Compare any two quarters across provinces and territories.",
+  "category": "explorers",
+  "tags": [
+    "Canada",
+    "population growth",
+    "IRCC",
+    "immigration",
+    "migration",
+    "non-permanent residents",
+    "temporary residents",
+    "NPR",
+    "Statistics Canada",
+    "levels plan",
+    "quarterly"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/populationledger/",
+  "source": "https://github.com/jsdyer/populationledger",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada publishes quarterly population estimates, non-permanent resident counts and migration flows. IRCC publishes annual targets."
   }
 }
